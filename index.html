@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0b1120" />
+  <title>Linija 95 • Evropska (Blok 62)</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #131c31;
+      --card-border: rgba(148, 163, 184, 0.14);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --green: #22c55e;
+      --amber: #f59e0b;
+      --red: #ef4444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at 50% 0%, #172554 0%, var(--bg) 58%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 14px 14px 32px;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      padding: 2px 4px;
+    }
+    .clock-pill {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+    }
+    .day-badge {
+      font-size: 0.78rem;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--card-border);
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 18px;
+      margin-bottom: 12px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+    .hero-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .bus-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      color: #fff;
+      font-weight: 800;
+      font-size: 1.35rem;
+      padding: 6px 14px;
+      border-radius: 14px;
+      letter-spacing: -0.5px;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.4);
+    }
+    .stop-select {
+      flex: 1;
+      background: rgba(15, 23, 42, 0.7);
+      color: var(--text);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 8px 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      outline: none;
+    }
+    .stop-meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .countdown-box {
+      text-align: center;
+      padding: 14px 10px;
+      background: rgba(15, 23, 42, 0.65);
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      margin-bottom: 12px;
+    }
+    .countdown-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .countdown-main {
+      font-size: 3.1rem;
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -1.5px;
+      font-variant-numeric: tabular-nums;
+      margin: 4px 0 6px;
+    }
+    .countdown-exact {
+      font-size: 0.92rem;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .advice-pill {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+    .advice-go { background: rgba(34, 197, 94, 0.16); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.35); }
+    .advice-hurry { background: rgba(239, 68, 68, 0.16); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.35); }
+    .advice-chill { background: rgba(56, 189, 248, 0.14); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.3); }
+
+    .next-list {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .next-item {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 9px 6px;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+    .next-in { font-size: 1.02rem; font-weight: 800; color: var(--text); }
+    .next-at { font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
+
+    .gps-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 13px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: #7dd3fc;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+    .gps-btn:active { transform: scale(0.99); }
+
+    .weather-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .temp-big {
+      font-size: 2.5rem;
+      font-weight: 900;
+      letter-spacing: -1px;
+      line-height: 1;
+    }
+    .weather-desc {
+      font-size: 0.92rem;
+      color: var(--text);
+      font-weight: 600;
+      margin-top: 4px;
+    }
+    .weather-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .weather-icon {
+      font-size: 2.8rem;
+      line-height: 1;
+    }
+    .umbrella-banner {
+      padding: 10px 12px;
+      border-radius: 13px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .umb-rain { background: rgba(245, 158, 11, 0.16); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.35); }
+    .umb-ok { background: rgba(34, 197, 94, 0.12); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.25); }
+
+    .hourly-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+    .hour-box {
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid var(--card-border);
+      border-radius: 11px;
+      padding: 8px 4px;
+      text-align: center;
+      font-size: 0.78rem;
+    }
+    .hour-t { color: var(--muted); margin-bottom: 3px; }
+    .hour-v { font-weight: 800; font-size: 0.95rem; }
+    .hour-r { color: #38bdf8; font-size: 0.72rem; margin-top: 2px; }
+
+    .other-title {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .other-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 0.88rem;
+    }
+    .line-mini {
+      display: inline-block;
+      min-width: 38px;
+      text-align: center;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      margin-right: 8px;
+    }
+    .note-foot {
+      text-align: center;
+      font-size: 0.73rem;
+      color: #64748b;
+      margin-top: 8px;
+      line-height: 1.4;
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="clock-pill" id="liveClock">--:--:--</div>
+    <div class="day-badge" id="dayBadge" title="Klikni za promenu režima vožnje">Režim: --</div>
+  </div>
+
+  <!-- KARTICA 1: AUTOBUS 95 -->
+  <div class="card">
+    <div class="hero-header">
+      <div class="bus-badge">🚌 95</div>
+      <select id="stopSelect" class="stop-select" aria-label="Izaberi stanicu"></select>
+    </div>
+    <div class="stop-meta">
+      <span id="stopDir">Smer: Ka gradu / Borči 3</span>
+      <span id="stopCodeBadge">Šifra #1270</span>
+    </div>
+
+    <div class="countdown-box">
+      <div class="countdown-label">Sledeći autobus 95 stiže za</div>
+      <div class="countdown-main" id="mainCountdown">-- min</div>
+      <div class="countdown-exact" id="mainExact">Planirani dolazak: --:--</div>
+      <div class="advice-pill advice-chill" id="walkAdvice">Učitavanje...</div>
+    </div>
+
+    <div class="next-list" id="nextList"></div>
+
+    <a id="gpsLink" class="gps-btn" href="https://www.google.com/maps/search/?api=1&query=44.803413,20.377012" target="_blank" rel="noopener">
+      📍 Otvori uživo GPS poziciju vozila (Google Maps)
+    </a>
+  </div>
+
+  <!-- KARTICA 2: VREME U BLOKU 62 -->
+  <div class="card">
+    <div class="weather-top">
+      <div>
+        <div class="temp-big" id="wTemp">--°C</div>
+        <div class="weather-desc" id="wDesc">Učitavam prognozu za Novi Beograd...</div>
+        <div class="weather-sub" id="wSub">Osećaj: --°C • Vetar: -- km/h</div>
+      </div>
+      <div class="weather-icon" id="wIcon">🌤️</div>
+    </div>
+
+    <div class="umbrella-banner umb-ok" id="umbBanner">
+      Proveravam padavine za narednih 8 sati...
+    </div>
+
+    <div class="hourly-grid" id="hourlyGrid"></div>
+  </div>
+
+  <!-- KARTICA 3: OSTALE LINIJE NA ISTOJ STANICI -->
+  <div class="card">
+    <div class="other-title">Ostale linije na ovoj stanici</div>
+    <div id="otherLines"></div>
+  </div>
+
+  <div class="note-foot">
+    Zvanični GTFS red vožnje Grada Beograda (stanica je 4. od početne okretnice Blok 45) + Open-Meteo NBG uživo.
+  </div>
+
+  <script>
+    const STOPS_DATA = {"1270":{"code":"1270","name":"Blok 62","label":"Blok 62 (Evropska - iza Univerexporta)","dir":"Ka gradu / Borči 3","lat":44.803413,"lon":20.377012,"lines":{"95":{"N":[8,293,313,333,353,369,384,395,405,413,421,429,437,445,453,461,469,477,485,493,501,509,517,525,533,541,549,558,567,576,584,593,602,611,620,629,638,647,656,664,673,682,691,700,709,718,727,736,744,753,762,771,780,789,798,807,816,824,833,842,851,860,869,878,887,896,904,913,922,931,940,949,958,967,976,984,993,1002,1011,1020,1029,1038,1047,1056,1064,1073,1082,1091,1100,1109,1118,1127,1136,1144,1153,1162,1171,1180,1189,1198,1207,1216,1225,1235,1245,1256,1267,1278,1289,1300,1311,1322,1334,1347,1361,1375,1389,1403,1418,1433],"RD":[8,293,308,318,328,334,340,346,352,357,363,369,375,381,387,393,398,403,408,413,418,423,428,433,438,443,448,453,458,463,468,473,478,483,489,494,500,505,510,516,521,527,532,537,543,548,554,559,565,570,575,581,586,592,597,602,608,613,619,624,629,635,640,646,651,656,661,666,671,677,682,687,692,697,702,707,712,718,723,728,733,738,743,748,753,758,764,769,775,780,785,791,796,801,807,812,817,822,828,833,838,844,849,854,860,865,870,876,881,886,892,897,902,907,913,918,923,929,934,939,945,950,956,961,967,972,978,983,989,994,1000,1005,1011,1016,1022,1027,1033,1038,1044,1049,1055,1060,1066,1071,1077,1082,1088,1093,1099,1104,1110,1115,1121,1126,1132,1137,1143,1149,1155,1161,1167,1173,1179,1185,1191,1198,1205,1213,1221,1229,1237,1245,1253,1261,1269,1277,1285,1293,1301,1309,1317,1325,1333,1345,1357,1369,1381,1393,1405,1418,1433],"S":[8,293,313,333,353,366,377,387,397,407,415,423,431,439,447,455,463,471,479,487,495,503,511,519,528,536,544,552,560,568,576,585,593,601,609,617,625,633,642,650,658,666,674,682,690,698,706,715,723,731,739,747,755,763,770,778,786,794,801,809,817,825,832,840,848,855,863,871,879,886,894,902,910,917,925,933,940,948,956,964,971,979,987,995,1002,1010,1018,1025,1033,1041,1049,1056,1064,1072,1080,1087,1095,1103,1111,1119,1127,1136,1144,1152,1160,1168,1176,1184,1193,1202,1211,1221,1231,1241,1251,1261,1271,1281,1291,1301,1311,1321,1331,1341,1351,1361,1373,1388,1403,1418,1433]},"89":{"N":[298,329,353,380,401,425,444,462,480,497,513,529,545,561,577,593,609,625,641,657,673,689,705,721,737,753,769,785,801,817,833,849,865,881,897,913,929,945,961,977,993,1009,1025,1041,1057,1073,1089,1105,1121,1137,1153,1169,1185,1202,1217,1232,1249,1265,1280,1299,1324,1355,1383,1423],"RD":[298,323,344,362,375,383,392,401,409,418,426,435,443,451,460,468,476,485,493,502,510,519,528,536,545,553,562,570,579,587,596,605,614,623,631,640,649,658,667,676,685,694,703,712,721,730,739,748,757,766,775,784,793,802,811,819,828,837,846,855,864,873,882,892,901,910,919,928,937,946,956,965,974,983,992,1001,1010,1019,1028,1038,1048,1058,1067,1077,1087,1097,1106,1116,1126,1135,1145,1154,1164,1174,1184,1194,1203,1213,1221,1231,1243,1254,1267,1277,1289,1302,1314,1325,1338,1351,1366,1383,1403,1423],"S":[298,323,345,360,374,389,404,419,434,449,463,477,491,505,520,534,549,563,578,592,607,621,636,650,665,679,694,708,723,737,752,766,781,795,810,824,839,853,868,882,897,911,926,940,955,969,984,998,1013,1027,1042,1056,1071,1085,1100,1114,1129,1144,1159,1172,1186,1200,1216,1231,1247,1263,1281,1297,1314,1334,1359,1384,1423]},"E6":{"RD":[366,386,406,426,446,466,486,506,526,546,566,586,606,626,646,666,686,706,726,746,766,786,806,826,846,866,886,906,926,946,966,986,1006,1026,1046,1066,1086,1106,1126,1146,1166,1186,1206,1226,1246,1266],"S":[366,386,406,426,446,466,486,506,526,546,566,586,606,626,646,666,686,706,726,746,766,786,806,826,846,866,886,906,926,946,966,986,1006,1026,1046,1066,1086,1106,1126,1146,1166,1186,1206,1226,1246,1266]}}},"1268":{"code":"1268","name":"Blok 63","label":"Blok 63 (Japanska / kod Univerexporta)","dir":"Ka gradu / Borči 3","lat":44.805486,"lon":20.382056,"lines":{"95":{"N":[10,295,315,335,355,371,386,397,407,415,423,431,439,447,455,463,471,479,487,495,503,511,519,527,535,543,551,560,569,578,586,595,604,613,622,631,640,649,658,666,675,684,693,702,711,720,729,738,746,755,764,773,782,791,800,809,818,826,835,844,853,862,871,880,889,898,906,915,924,933,942,951,960,969,978,986,995,1004,1013,1022,1031,1040,1049,1058,1066,1075,1084,1093,1102,1111,1120,1129,1138,1146,1155,1164,1173,1182,1191,1200,1209,1218,1227,1237,1247,1258,1269,1280,1291,1302,1313,1324,1336,1349,1363,1377,1391,1405,1420,1435],"RD":[10,295,310,320,330,336,342,348,354,359,365,371,377,383,389,395,400,405,410,415,420,425,430,435,440,445,450,455,460,465,470,475,480,485,491,496,502,507,512,518,523,529,534,539,545,550,556,561,567,572,577,583,588,594,599,604,610,615,621,626,631,637,642,648,653,658,663,668,673,679,684,689,694,699,704,709,714,720,725,730,735,740,745,750,755,760,766,771,777,782,787,793,798,803,809,814,819,824,830,835,840,846,851,856,862,867,872,878,883,888,894,899,904,909,915,920,925,931,936,941,947,952,958,963,969,974,980,985,991,996,1002,1007,1013,1018,1024,1029,1035,1040,1046,1051,1057,1062,1068,1073,1079,1084,1090,1095,1101,1106,1112,1117,1123,1128,1134,1139,1145,1151,1157,1163,1169,1175,1181,1187,1193,1200,1207,1215,1223,1231,1239,1247,1255,1263,1271,1279,1287,1295,1303,1311,1319,1327,1335,1347,1359,1371,1383,1395,1407,1420,1435],"S":[10,295,315,335,355,368,379,389,399,409,417,425,433,441,449,457,465,473,481,489,497,505,513,521,530,538,546,554,562,570,578,587,595,603,611,619,627,635,644,652,660,668,676,684,692,700,708,717,725,733,741,749,757,765,772,780,788,796,803,811,819,827,834,842,850,857,865,873,881,888,896,904,912,919,927,935,942,950,958,966,973,981,989,997,1004,1012,1020,1027,1035,1043,1051,1058,1066,1074,1082,1089,1097,1105,1113,1121,1129,1138,1146,1154,1162,1170,1178,1186,1195,1204,1213,1223,1233,1243,1253,1263,1273,1283,1293,1303,1313,1323,1333,1343,1353,1363,1375,1390,1405,1420,1435]},"89":{"N":[299,331,355,381,403,427,445,464,482,498,514,530,546,562,578,594,610,626,642,658,674,690,706,722,738,754,770,786,802,818,834,850,866,882,898,914,930,946,962,978,994,1010,1026,1042,1058,1074,1090,1106,1122,1138,1154,1170,1187,1204,1219,1234,1251,1267,1282,1301,1326,1357,1384,1424],"RD":[299,325,346,364,376,385,394,403,411,420,428,437,445,453,462,470,478,487,495,504,512,521,530,538,547,555,564,572,581,589,598,607,616,625,633,642,651,660,669,678,687,696,705,714,723,732,740,749,758,768,777,786,795,804,813,821,830,839,848,857,866,875,884,894,903,912,921,930,939,948,958,967,976,985,994,1003,1012,1021,1030,1040,1050,1060,1069,1079,1089,1099,1108,1118,1128,1137,1146,1156,1166,1176,1186,1196,1205,1215,1223,1233,1245,1256,1269,1279,1291,1304,1316,1327,1340,1353,1368,1384,1404,1424],"S":[299,325,347,361,376,391,406,421,436,451,465,479,493,507,522,536,551,565,580,594,609,623,638,652,667,681,696,710,725,739,754,768,783,797,812,826,841,855,870,884,899,913,928,942,957,971,986,1000,1015,1029,1044,1058,1073,1087,1102,1116,1131,1146,1161,1174,1188,1202,1218,1233,1249,1265,1283,1299,1316,1336,1361,1386,1424]},"E6":{"RD":[368,388,408,428,448,468,488,508,528,548,568,588,608,628,648,668,688,708,728,748,768,788,808,828,848,868,888,908,928,948,968,988,1008,1028,1048,1068,1088,1108,1128,1148,1168,1188,1208,1228,1248,1268],"S":[368,388,408,428,448,468,488,508,528,548,568,588,608,628,648,668,688,708,728,748,768,788,808,828,848,868,888,908,928,948,968,988,1008,1028,1048,1068,1088,1108,1128,1148,1168,1188,1208,1228,1248,1268]}}},"1272":{"code":"1272","name":"MZ Blok 61","label":"MZ Blok 61 (Evropska)","dir":"Ka gradu / Borči 3","lat":44.80166,"lon":20.372749,"lines":{"95":{"N":[6,291,311,331,351,367,382,393,403,411,419,427,435,443,451,459,467,475,483,491,499,507,515,523,531,539,547,556,565,574,582,591,600,609,618,627,636,645,654,662,671,680,689,698,707,716,725,734,742,751,760,769,778,787,796,805,814,822,831,840,849,858,867,876,885,894,902,911,920,929,938,947,956,965,974,982,991,1000,1009,1018,1027,1036,1045,1054,1062,1071,1080,1089,1098,1107,1116,1125,1134,1142,1151,1160,1169,1178,1187,1196,1205,1214,1223,1233,1243,1254,1265,1276,1287,1298,1309,1320,1332,1345,1359,1373,1387,1401,1416,1431],"RD":[6,291,306,316,326,332,338,344,350,355,361,367,373,379,385,391,396,401,406,411,416,421,426,431,436,441,446,451,456,461,466,471,476,481,487,492,498,503,508,514,519,525,530,535,541,546,552,557,563,568,573,579,584,590,595,600,606,611,617,622,627,633,638,644,649,654,659,664,669,675,680,685,690,695,700,705,710,716,721,726,731,736,741,746,751,756,762,767,773,778,783,789,794,799,805,810,815,820,826,831,836,842,847,852,858,863,868,874,879,884,890,895,900,905,911,916,921,927,932,937,943,948,954,959,965,970,976,981,987,992,998,1003,1009,1014,1020,1025,1031,1036,1042,1047,1053,1058,1064,1069,1075,1080,1086,1091,1097,1102,1108,1113,1119,1124,1130,1135,1141,1147,1153,1159,1165,1171,1177,1183,1189,1196,1203,1211,1219,1227,1235,1243,1251,1259,1267,1275,1283,1291,1299,1307,1315,1323,1331,1343,1355,1367,1379,1391,1403,1416,1431],"S":[6,291,311,331,351,364,375,385,395,405,413,421,429,437,445,453,461,469,477,485,493,501,509,517,526,534,542,550,558,566,574,583,591,599,607,615,623,631,640,648,656,664,672,680,688,696,704,713,721,729,737,745,753,761,768,776,784,792,799,807,815,823,830,838,846,853,861,869,877,884,892,900,908,915,923,931,938,946,954,962,969,977,985,993,1000,1008,1016,1023,1031,1039,1047,1054,1062,1070,1078,1085,1093,1101,1109,1117,1125,1134,1142,1150,1158,1166,1174,1182,1191,1200,1209,1219,1229,1239,1249,1259,1269,1279,1289,1299,1309,1319,1329,1339,1349,1359,1371,1386,1401,1416,1431]},"89":{"N":[296,327,352,378,400,423,442,460,478,495,511,527,543,559,575,591,607,623,639,655,671,687,703,719,735,751,767,783,799,815,831,847,863,879,895,911,927,943,959,975,991,1007,1023,1039,1055,1071,1087,1103,1119,1135,1151,1167,1183,1200,1215,1231,1248,1263,1279,1298,1323,1353,1381,1421],"RD":[296,322,342,360,373,382,390,399,407,416,424,433,441,449,458,466,474,483,491,500,508,517,526,534,543,551,560,568,577,585,594,603,612,621,629,638,647,656,665,674,683,692,701,711,720,729,737,746,755,764,773,782,791,800,809,817,826,835,844,853,862,871,880,890,899,908,917,926,935,944,954,963,972,981,990,999,1008,1017,1026,1036,1046,1056,1065,1075,1085,1095,1104,1114,1124,1133,1143,1152,1162,1172,1182,1192,1201,1211,1220,1230,1241,1253,1265,1276,1288,1300,1313,1324,1336,1349,1365,1381,1401,1421],"S":[296,322,343,358,373,387,402,417,432,447,461,475,489,503,518,532,547,561,576,590,605,619,634,648,663,677,692,706,721,735,750,764,779,793,808,822,837,851,866,880,895,909,924,938,953,967,982,996,1011,1025,1040,1054,1069,1083,1098,1112,1128,1142,1157,1170,1185,1199,1214,1229,1245,1262,1279,1295,1313,1333,1358,1382,1421]},"E6":{"RD":[365,385,405,425,445,465,485,505,525,545,565,585,605,625,645,665,685,705,725,745,765,785,805,825,845,865,885,905,925,945,965,985,1005,1025,1045,1065,1085,1105,1125,1145,1165,1185,1205,1225,1245,1265],"S":[365,385,405,425,445,465,485,505,525,545,565,585,605,625,645,665,685,705,725,745,765,785,805,825,845,865,885,905,925,945,965,985,1005,1025,1045,1065,1085,1105,1125,1145,1165,1185,1205,1225,1245,1265]}}},"1269":{"code":"1269","name":"Blok 62","label":"Blok 62 (Smer ka Bloku 45)","dir":"Ka Bloku 45","lat":44.80418,"lon":20.375752,"lines":{"95":{"N":[2,18,36,321,346,366,383,400,416,431,445,459,472,481,490,498,506,514,522,530,538,546,555,564,572,581,590,598,607,616,624,633,641,650,659,667,676,684,693,702,711,720,729,737,746,755,764,773,782,791,800,809,817,826,835,844,853,862,871,880,889,897,906,915,924,933,942,951,960,969,977,986,995,1004,1013,1022,1031,1040,1049,1057,1066,1075,1084,1093,1102,1111,1120,1129,1137,1146,1155,1164,1173,1182,1191,1200,1209,1217,1226,1235,1244,1254,1264,1274,1284,1295,1306,1317,1328,1339,1350,1361,1373,1385,1397,1411,1426],"RD":[6,16,31,46,321,341,356,371,386,398,407,414,420,425,431,437,442,448,453,459,464,470,475,480,485,491,496,501,507,512,517,523,528,533,538,544,549,554,560,565,570,575,581,586,591,597,602,607,613,618,623,628,634,639,644,650,655,661,666,671,677,682,688,693,698,704,709,715,720,726,731,736,742,747,753,758,763,768,774,779,784,790,795,800,806,811,816,822,827,832,838,843,848,854,859,864,869,875,880,885,891,896,901,907,912,917,923,928,933,939,944,949,955,960,966,971,976,982,987,993,998,1004,1009,1014,1020,1025,1031,1036,1042,1047,1052,1058,1063,1069,1074,1080,1085,1090,1096,1101,1107,1112,1118,1123,1128,1134,1139,1145,1151,1156,1162,1168,1173,1179,1184,1190,1196,1201,1207,1213,1219,1224,1230,1236,1242,1248,1254,1260,1265,1271,1277,1283,1289,1296,1303,1311,1319,1327,1335,1343,1351,1359,1367,1375,1383,1392,1401,1410,1419,1428,1437],"S":[6,21,36,321,346,366,381,391,401,411,420,429,438,447,456,465,474,483,491,499,507,516,524,532,540,548,556,564,573,581,589,597,605,613,621,630,638,646,654,662,670,678,686,694,703,711,719,727,735,743,751,758,766,774,782,789,797,805,813,820,828,836,843,851,859,867,874,882,890,898,905,913,921,928,936,944,952,959,967,975,983,990,998,1006,1013,1021,1029,1037,1044,1052,1060,1068,1075,1083,1092,1100,1109,1117,1126,1134,1143,1151,1160,1169,1177,1186,1194,1203,1211,1220,1228,1237,1245,1254,1263,1272,1281,1290,1299,1308,1317,1326,1336,1346,1356,1366,1376,1386,1396,1407,1419,1431]},"89":{"N":[12,337,362,385,406,425,444,462,479,495,511,527,543,559,575,591,607,623,639,655,671,687,703,719,735,751,767,783,799,815,831,847,863,879,895,911,927,943,959,975,991,1007,1023,1039,1055,1071,1087,1103,1119,1135,1151,1167,1183,1199,1215,1231,1247,1263,1281,1305,1334,1342,1367,1405,1417],"RD":[12,343,356,374,384,392,408,417,425,433,442,450,458,467,475,484,492,501,509,518,526,534,543,551,560,568,577,586,595,599,605,614,622,631,640,649,658,667,676,685,694,703,712,720,729,738,747,756,765,774,783,792,800,809,818,835,844,853,862,872,881,890,899,908,917,926,936,945,954,963,972,981,990,999,1008,1018,1028,1038,1047,1057,1067,1076,1081,1087,1097,1106,1116,1126,1135,1145,1155,1165,1174,1184,1194,1203,1213,1224,1235,1240,1248,1260,1272,1284,1296,1308,1321,1335,1350,1366,1386,1392,1407,1427],"S":[17,341,356,371,386,401,416,431,445,459,473,487,502,516,531,545,560,574,589,603,618,632,647,661,676,690,705,719,734,748,763,777,792,806,821,835,850,864,879,893,908,922,937,951,966,980,995,1009,1024,1038,1053,1067,1082,1096,1111,1125,1140,1154,1169,1183,1198,1213,1229,1245,1262,1279,1297,1315,1328,1342,1365,1379,1406,1433]},"E6":{"RD":[413,433,453,473,493,513,533,553,573,593,613,633,653,673,693,713,733,753,773,793,813,833,853,873,893,913,933,953,973,993,1013,1033,1053,1073,1093,1113,1133,1153,1173,1193,1213,1233,1253,1273,1293,1313],"S":[413,433,453,473,493,513,533,553,573,593,613,633,653,673,693,713,733,753,773,793,813,833,853,873,893,913,933,953,973,993,1013,1033,1053,1073,1093,1113,1133,1153,1173,1193,1213,1233,1253,1273,1293,1313]}}}};
+
+    // Državni praznici u Srbiji (MM-DD fiksni) kada važi nedeljni red vožnje
+    const FIXED_HOLIDAYS = new Set(["01-01","01-02","01-07","02-15","02-16","05-01","05-02","11-11"]);
+    const DAY_LABELS = { RD: "Radni dan", S: "Subota", N: "Nedelja / Praznik" };
+    const DAY_ORDER = ["RD", "S", "N"];
+
+    let currentStop = localStorage.getItem("bus95_stop") || "1270";
+    if (!STOPS_DATA[currentStop]) currentStop = "1270";
+    let manualDayMode = null;
+
+    const sel = document.getElementById("stopSelect");
+    Object.keys(STOPS_DATA).forEach(code => {
+      const opt = document.createElement("option");
+      opt.value = code;
+      opt.textContent = STOPS_DATA[code].label;
+      if (code === currentStop) opt.selected = true;
+      sel.appendChild(opt);
+    });
+
+    sel.addEventListener("change", () => {
+      currentStop = sel.value;
+      localStorage.setItem("bus95_stop", currentStop);
+      updateBusUI();
+    });
+
+    document.getElementById("dayBadge").addEventListener("click", () => {
+      const active = manualDayMode || detectServiceDay(new Date());
+      const nextIdx = (DAY_ORDER.indexOf(active) + 1) % DAY_ORDER.length;
+      manualDayMode = DAY_ORDER[nextIdx];
+      updateBusUI();
+    });
+
+    function detectServiceDay(now) {
+      const mm = String(now.getMonth() + 1).padStart(2, "0");
+      const dd = String(now.getDate()).padStart(2, "0");
+      if (FIXED_HOLIDAYS.has(`${mm}-${dd}`)) return "N";
+      const dow = now.getDay();
+      if (dow === 0) return "N";
+      if (dow === 6) return "S";
+      return "RD";
+    }
+
+    function fmtHHMM(totalMins) {
+      const m = ((totalMins % 1440) + 1440) % 1440;
+      const hh = String(Math.floor(m / 60)).padStart(2, "0");
+      const mm = String(m % 60).padStart(2, "0");
+      return `${hh}:${mm}`;
+    }
+
+    function getUpcoming(stopObj, lineName, now) {
+      const todaySvc = manualDayMode || detectServiceDay(now);
+      const tmrDate = new Date(now.getTime() + 86400000);
+      const tmrSvc = manualDayMode || detectServiceDay(tmrDate);
+
+      const lineObj = stopObj.lines[lineName] || {};
+      const todayList = lineObj[todaySvc] || lineObj["RD"] || [];
+      const tmrList = lineObj[tmrSvc] || lineObj["RD"] || [];
+
+      const nowSec = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
+      const upcoming = [];
+
+      for (const mins of todayList) {
+        const diffSec = mins * 60 - nowSec;
+        if (diffSec >= -30) {
+          upcoming.push({ mins, diffSec: Math.max(0, diffSec) });
+        }
+      }
+      for (const mins of tmrList) {
+        if (upcoming.length >= 6) break;
+        const diffSec = (mins + 1440) * 60 - nowSec;
+        if (diffSec > 0) {
+          upcoming.push({ mins, diffSec });
+        }
+      }
+      upcoming.sort((a, b) => a.diffSec - b.diffSec);
+      return upcoming;
+    }
+
+    function updateBusUI() {
+      const now = new Date();
+      document.getElementById("liveClock").textContent = now.toLocaleTimeString("sr-RS", { hour12: false });
+
+      const svc = manualDayMode || detectServiceDay(now);
+      document.getElementById("dayBadge").textContent = DAY_LABELS[svc] + (manualDayMode ? " (ručno)" : "");
+
+      const stop = STOPS_DATA[currentStop];
+      document.getElementById("stopDir").textContent = "Smer: " + stop.dir;
+      document.getElementById("stopCodeBadge").textContent = "Šifra #" + stop.code;
+      document.getElementById("gpsLink").href = `https://www.google.com/maps/search/?api=1&query=${stop.lat},${stop.lon}`;
+
+      const up95 = getUpcoming(stop, "95", now);
+      const mainEl = document.getElementById("mainCountdown");
+      const exactEl = document.getElementById("mainExact");
+      const advEl = document.getElementById("walkAdvice");
+
+      if (up95.length > 0) {
+        const first = up95[0];
+        const m = Math.floor(first.diffSec / 60);
+        const s = first.diffSec % 60;
+        if (m < 60) {
+          mainEl.textContent = `${m}m ${String(s).padStart(2, "0")}s`;
+        } else {
+          mainEl.textContent = `${Math.floor(m / 60)}h ${m % 60}m`;
+        }
+        exactEl.textContent = `Planirani dolazak na stanicu: ${fmtHHMM(first.mins)}`;
+
+        advEl.className = "advice-pill";
+        if (first.diffSec < 105) {
+          advEl.classList.add("advice-hurry");
+          const secondTxt = up95[1] ? `sledeći je za ${Math.round(up95[1].diffSec / 60)} min` : "trči samo ako si već napolju";
+          advEl.textContent = `⚡ Upravo ulazi u ulicu (${secondTxt})`;
+        } else if (first.diffSec <= 360) {
+          advEl.classList.add("advice-go");
+          advEl.textContent = "🟢 IDEALNO — Obuj se i kreni odmah!";
+        } else {
+          advEl.classList.add("advice-chill");
+          advEl.textContent = `👌 Bez žurbe — kreni iz stana za ~${Math.max(1, m - 3)} min`;
+        }
+
+        const nextHtml = up95.slice(1, 4).map(item => {
+          const minsLeft = Math.round(item.diffSec / 60);
+          const inLabel = minsLeft < 60 ? `za ${minsLeft} min` : `za ${Math.floor(minsLeft / 60)}h ${minsLeft % 60}m`;
+          return `<div class="next-item">
+            <div class="next-in">${inLabel}</div>
+            <div class="next-at">u ${fmtHHMM(item.mins)}</div>
+          </div>`;
+        }).join("");
+        document.getElementById("nextList").innerHTML = nextHtml;
+      }
+
+      // Ostale linije (89, E6)
+      const others = Object.keys(stop.lines).filter(l => l !== "95");
+      const otherHtml = others.map(line => {
+        const up = getUpcoming(stop, line, now).slice(0, 2);
+        if (!up.length) return "";
+        const txt = up.map(u => {
+          const ml = Math.round(u.diffSec / 60);
+          const lbl = ml < 60 ? `${ml} min` : `${Math.floor(ml / 60)}h ${ml % 60}m`;
+          return `<b>${lbl}</b> (${fmtHHMM(u.mins)})`;
+        }).join(" • ");
+        return `<div class="other-row">
+          <div><span class="line-mini">${line}</span></div>
+          <div>${txt}</div>
+        </div>`;
+      }).join("");
+      document.getElementById("otherLines").innerHTML = otherHtml || "<div class='other-row'>Nema drugih linija</div>";
+    }
+
+    const WMO = {
+      0: ["Vedro", "☀️"], 1: ["Pretežno vedro", "🌤️"], 2: ["Umereno oblačno", "⛅"], 3: ["Oblačno", "☁️"],
+      45: ["Magla", "🌫️"], 48: ["Magla sa mrazom", "🌫️"],
+      51: ["Slaba rosulja", "🌦️"], 53: ["Rosulja", "🌦️"], 55: ["Jaka rosulja", "🌧️"],
+      61: ["Slaba kiša", "🌦️"], 63: ["Umerena kiša", "🌧️"], 65: ["Jaka kiša", "🌧️"],
+      66: ["Ledena kiša", "🌧️"], 67: ["Jaka ledena kiša", "🌧️"],
+      71: ["Slab sneg", "🌨️"], 73: ["Umeren sneg", "❄️"], 75: ["Jak sneg", "❄️"], 77: ["Snežna zrna", "❄️"],
+      80: ["Pljuskovi", "🌦️"], 81: ["Jači pljuskovi", "🌧️"], 82: ["Provala oblaka", "⛈️"],
+      85: ["Snežni pljusak", "🌨️"], 86: ["Jak snežni pljusak", "❄️"],
+      95: ["Grmljavina", "⛈️"], 96: ["Oluja sa gradom", "⛈️"], 99: ["Jaka oluja", "⛈️"]
+    };
+
+    async function loadWeather() {
+      try {
+        const url = "https://api.open-meteo.com/v1/forecast?latitude=44.8034&longitude=20.3770&current=temperature_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m,relative_humidity_2m&hourly=temperature_2m,precipitation_probability,weather_code&timezone=Europe%2FBelgrade&forecast_days=2";
+        const res = await fetch(url);
+        const d = await res.json();
+        const cur = d.current;
+        const [desc, icon] = WMO[cur.weather_code] || ["Promenljivo", "🌤️"];
+
+        document.getElementById("wTemp").textContent = `${Math.round(cur.temperature_2m)}°C`;
+        document.getElementById("wDesc").textContent = `${desc} • Blok 62`;
+        document.getElementById("wSub").textContent = `Osećaj: ${Math.round(cur.apparent_temperature)}°C • Vetar: ${Math.round(cur.wind_speed_10m)} km/h • Vlaga: ${cur.relative_humidity_2m}%`;
+        document.getElementById("wIcon").textContent = icon;
+
+        // Narednih 8 sati
+        const nowISO = cur.time.slice(0, 13);
+        let startIdx = d.hourly.time.findIndex(t => t.slice(0, 13) >= nowISO);
+        if (startIdx < 0) startIdx = 0;
+
+        let maxRainProb = 0;
+        let firstRainHour = null;
+        for (let i = startIdx; i < Math.min(startIdx + 8, d.hourly.time.length); i++) {
+          const p = d.hourly.precipitation_probability[i] || 0;
+          if (p > maxRainProb) maxRainProb = p;
+          if (p >= 45 && !firstRainHour) firstRainHour = d.hourly.time[i].slice(11, 16);
+        }
+
+        const umb = document.getElementById("umbBanner");
+        let jacketTip = cur.apparent_temperature <= 3 ? "Obuci zimsku jaknu!" :
+                        cur.apparent_temperature <= 11 ? "Obuci jaknu." :
+                        cur.apparent_temperature <= 18 ? "Duks ili lagana jakna." : "Toplo je napolju.";
+        if (cur.wind_speed_10m >= 25) jacketTip += " Duva košava u blokovima!";
+
+        if (firstRainHour || cur.precipitation > 0) {
+          umb.className = "umbrella-banner umb-rain";
+          umb.textContent = `☔ PONESI KIŠOBRAN! Padavine moguće oko ${firstRainHour || "sada"} (${maxRainProb}%). ${jacketTip}`;
+        } else {
+          umb.className = "umbrella-banner umb-ok";
+          umb.textContent = `✅ Bez kiše u narednih 8h (maks ${maxRainProb}%). ${jacketTip}`;
+        }
+
+        // Mini satnica (na svaka 2 sata: +1h, +3h, +5h, +7h)
+        const offsets = [1, 3, 5, 7];
+        const hHtml = offsets.map(off => {
+          const idx = startIdx + off;
+          if (idx >= d.hourly.time.length) return "";
+          const hr = d.hourly.time[idx].slice(11, 16);
+          const tp = Math.round(d.hourly.temperature_2m[idx]);
+          const pr = d.hourly.precipitation_probability[idx] || 0;
+          const ic = (WMO[d.hourly.weather_code[idx]] || ["", "🌤️"])[1];
+          return `<div class="hour-box">
+            <div class="hour-t">${hr}</div>
+            <div class="hour-v">${ic} ${tp}°</div>
+            <div class="hour-r">💧 ${pr}%</div>
+          </div>`;
+        }).join("");
+        document.getElementById("hourlyGrid").innerHTML = hHtml;
+      } catch (err) {
+        document.getElementById("wDesc").textContent = "Proveri internet vezu za vremensku prognozu";
+      }
+    }
+
+    updateBusUI();
+    setInterval(updateBusUI, 1000);
+    loadWeather();
+    setInterval(loadWeather, 300000);
+  </script>
+</body>
+</html>
